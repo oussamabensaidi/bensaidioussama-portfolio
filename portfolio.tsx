@@ -101,9 +101,49 @@ const skills = [
     description: "Postman, browser dev tools, bug fixing",
     level: 75,
   },
+  {
+  name: "React State Management",
+  icon: Zap, // or another icon if you want
+  description: "Zustand for efficient global state handling",
+  level: 70,
+},
+{
+  name: "Payment Integration",
+  icon: Shield,
+  description: "Stripe payments and webhook handling",
+  level: 60,
+},
+{
+  name: "PDF & Digital Signing",
+  icon: Star,
+  description: "Automated PDF generation and client digital signing",
+  level: 65,
+},
+{
+  name: "WordPress & Elementor",
+  icon: Globe,
+  description: "Responsive, multilingual website development",
+  level: 70,
+}
+
 ];
 
 const experience = [
+  {
+  title: "Full Stack Developer & Project Lead",
+  company: "AmberChain & CRM Projects",
+  period: "Aug 2025 – Oct 2025",
+  location: "Tanger, Morocco",
+  description: "Led frontend and backend development of a complex B2B shipping platform and CRM system.",
+  achievements: [
+    "Built multi-modal shipment workflows with React and Zustand",
+    "Designed Laravel backend with role-based access, PDF invoices, and Stripe payment integration",
+    "Mentored junior intern and made architectural decisions",
+    "Delivered responsive WordPress Elementor projects with multilingual support",
+  ],
+  color: "from-indigo-500 to-blue-500",
+},
+
   {
     title: "Freelance Web Developer",
     company: "El Ghait",
@@ -146,6 +186,31 @@ const experience = [
 ];
 
 const projects = [
+  {
+  title: "AmberChain B2B Shipping Platform",
+  category: "Logistics Platform",
+  description:
+    "Multi-modal shipment management system with complex workflows, built with React and Zustand.",
+  // image: "/images/amberchain.gif", // add relevant image
+  tech: ["React", "Zustand", "Laravel", "REST API"],
+  metrics: { shipments: "6 modes supported", users: "Enterprise clients" },
+  github: "private", // or link if public
+  demo: "#",
+  gradient: "from-indigo-600 to-blue-600",
+},
+{
+  title: "Custom CRM System",
+  category: "Business Management",
+  description:
+    "Laravel-based CRM with role-based access, Stripe payments, PDF invoicing, and digital signing.",
+  // image: "/images/crm-system.gif", // add relevant image
+  tech: ["Laravel", "Stripe", "MySQL", "Vue/React?"],
+  metrics: { invoices: "Automated generation", users: "Client teams" },
+  github: "private",
+  demo: "#",
+  gradient: "from-purple-600 to-pink-600",
+},
+
   {
     title: "El Ghait Shop Application",
     category: "Online Store",
