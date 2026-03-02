@@ -18,6 +18,7 @@ import {
   Zap,
   Shield,
   Star,
+  Bot,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -64,191 +65,157 @@ export default function Portfolio() {
     }
   }
 
-const skills = [
-  {
-    name: "Full Stack Development",
-    icon: Code2,
-    description: "PHP, JavaScript, Laravel, React",
-    level: 80,
-  },
-  {
-    name: "Backend & APIs",
-    icon: Server,
-    description: "Laravel RESTful APIs, MVC architecture",
-    level: 90,
-  },
-  {
-    name: "Frontend Styling",
-    icon: Zap,
-    description: "HTML, CSS, Bootstrap, Tailwind",
-    level: 70,
-  },
-  {
-    name: "Database Management",
-    icon: Database,
-    description: "MySQL – modeling, queries, optimization",
-    level: 75,
-  },
-  {
-    name: "Version Control",
-    icon: Shield,
-    description: "Git & GitHub – collaboration and branching",
-    level: 75,
-  },
-  {
-    name: "Testing & Debugging",
-    icon: Cloud,
-    description: "Postman, browser dev tools, bug fixing",
-    level: 75,
-  },
-  {
-  name: "React State Management",
-  icon: Zap, // or another icon if you want
-  description: "Zustand for efficient global state handling",
-  level: 70,
-},
-{
-  name: "Payment Integration",
-  icon: Shield,
-  description: "Stripe payments and webhook handling",
-  level: 60,
-},
-{
-  name: "PDF & Digital Signing",
-  icon: Star,
-  description: "Automated PDF generation and client digital signing",
-  level: 65,
-},
-{
-  name: "WordPress & Elementor",
-  icon: Globe,
-  description: "Responsive, multilingual website development",
-  level: 70,
-}
+  const skills = [
+    {
+      name: "Backend Development",
+      icon: Server,
+      description: "Laravel, PHP, RESTful APIs, MVC, SOLID principles",
+      level: 75,
+    },
+    {
+      name: "Frontend Development",
+      icon: Code2,
+      description: "React, JavaScript, HTML, CSS, Bootstrap, Tailwind",
+      level: 65,
+    },
+    {
+      name: "Database Management",
+      icon: Database,
+      description: "MySQL – modeling, queries, optimization",
+      level: 65,
+    },
+    {
+      name: "Version Control",
+      icon: Shield,
+      description: "Git & GitHub – branching, collaboration",
+      level: 65,
+    },
+    {
+      name: "AI & Automation",
+      icon: Bot,
+      description: "n8n workflows, Gemini AI integration, LLM prompting",
+      level: 50,
+    },
+    {
+      name: "WordPress & Elementor",
+      icon: Globe,
+      description: "Responsive, multilingual website development",
+      level: 65,
+    },
+  ]
 
-];
+  const experience = [
+    {
+      title: "Full Stack Developer",
+      company: "Lahza (Marketing Agency)",
+      period: "Oct 2025 – Present",
+      location: "Tangier, Morocco",
+      description:
+        "Primary developer on a CRM application and freight forwarding platform, while maintaining WordPress client websites.",
+      achievements: [
+        "Led full-stack architecture of a CRM app (Laravel + React) with separate frontend and backend systems",
+        "Applied SOLID principles in Laravel backend and professional component architecture in React",
+        "Built complex conditional forms for a freight forwarding app, integrating backend APIs with proper data mapping",
+        "Integrated Gemini AI to power two intelligent agents: a daily briefing agent and a context-aware task generator",
+        "Deployed CRM to cPanel production environment, managing server configuration",
+        "Maintained and enhanced WordPress/Elementor sites with responsiveness and multilingual translations",
+        "Onboarded and mentored a junior developer intern on the CRM project",
+      ],
+      color: "from-indigo-500 to-blue-500",
+    },
+    {
+      title: "Freelance Full Stack Developer",
+      company: "El Ghait – Shop Application",
+      period: "May 2025 – Jul 2025",
+      location: "Remote, Morocco",
+      description:
+        "Developed a full-featured e-commerce platform with admin and customer modules using Laravel.",
+      achievements: [
+        "Built admin panel with CRUD for categories, products, orders, and blog posts, reducing manual management time by ~40%",
+        "Created responsive customer interface for product browsing and purchasing (~100 products)",
+        "Collaborated with teammate via Git, managing ~100 commits across the project lifecycle",
+      ],
+      color: "from-green-500 to-teal-500",
+    },
+    {
+      title: "Web Developer Intern",
+      company: "ADM VALUE",
+      period: "Jan 2023 – Feb 2023",
+      location: "Oujda, Morocco",
+      description:
+        "Participated in the full development lifecycle of a recruitment website using Laravel.",
+      achievements: [
+        "Built a full-stack recruitment platform with MySQL enabling management of ~100 candidate profiles",
+        "Advanced search and CV management features with filtering",
+        "Designed dual-interface system (user and admin) with role-based access control",
+      ],
+      color: "from-purple-500 to-pink-500",
+    },
+  ]
 
-const experience = [
-  {
-  title: "Full Stack Developer & Project Lead",
-  company: "AmberChain & CRM Projects",
-  period: "Aug 2025 – Oct 2025",
-  location: "Tanger, Morocco",
-  description: "Led frontend and backend development of a complex B2B shipping platform and CRM system.",
-  achievements: [
-    "Built multi-modal shipment workflows with React and Zustand",
-    "Designed Laravel backend with role-based access, PDF invoices, and Stripe payment integration",
-    "Mentored junior intern and made architectural decisions",
-    "Delivered responsive WordPress Elementor projects with multilingual support",
-  ],
-  color: "from-indigo-500 to-blue-500",
-},
-
-  {
-    title: "Freelance Web Developer",
-    company: "El Ghait",
-    period: "May 2025 – July 2025",
-    location: "Remote",
-    description: "Developed a full-featured shop Application with teammate, including admin and customer modules.",
-    achievements: [
-      "Created admin panel to manage products, orders, and posts",
-      "Built responsive customer interface for product browsing and purchasing",
-      "Implemented user authentication and product categorization",
-    ],
-    color: "from-green-500 to-teal-500",
-  },
-  {
-    title: "Web Development Intern",
-    company: "Click Stream ADS",
-    period: "Sep 2024 – Nov 2024",
-    location: "Oujda, Morocco",
-    description: "Worked on email templates and campaign optimization for digital advertising.",
-    achievements: [
-      "Created responsive HTML email templates",
-      "Assisted in server management and deployment",
-      "Helped optimize ad campaigns for better performance",
-    ],
-    color: "from-blue-500 to-cyan-500",
-  },
-  {
-    title: "Web Developer Intern",
-    company: "ADM VALUE",
-    period: "Jan 2023 – Feb 2023",
-    location: "Oujda, Morocco",
-    description: "Participated in the full development lifecycle of a recruitment website using Laravel.",
-    achievements: [
-      "Built advanced search and CV management features",
-      "Developed user and admin interfaces with modern UI components",
-      "Collaborated with a team to deliver a functional web application",
-    ],
-    color: "from-purple-500 to-pink-500",
-  },
-];
-
-const projects = [
-  {
-  title: "AmberChain B2B Shipping Platform",
-  category: "Logistics Platform",
-  description:
-    "Multi-modal shipment management system with complex workflows, built with React and Zustand.",
-  // image: "/images/amberchain.gif", // add relevant image
-  tech: ["React", "Zustand", "Laravel", "REST API"],
-  metrics: { shipments: "6 modes supported", users: "Enterprise clients" },
-  github: "private", // or link if public
-  demo: "#",
-  gradient: "from-indigo-600 to-blue-600",
-},
-{
-  title: "Custom CRM System",
-  category: "Business Management",
-  description:
-    "Laravel-based CRM with role-based access, Stripe payments, PDF invoicing, and digital signing.",
-  // image: "/images/crm-system.gif", // add relevant image
-  tech: ["Laravel", "Stripe", "MySQL", "Vue/React?"],
-  metrics: { invoices: "Automated generation", users: "Client teams" },
-  github: "private",
-  demo: "#",
-  gradient: "from-purple-600 to-pink-600",
-},
-
-  {
-    title: "El Ghait Shop Application",
-    category: "Online Store",
-    description:
-      "Full-featured e-commerce app with admin and customer dashboards. Built to manage products, categories, and orders.",
-    image: "/images/elghait.gif",
-    tech: ["PHP", "Laravel", "Bootstrap", "MySQL"],
-    metrics: { products: "200+", orders: "300+", posts: "50+" },
-    github: "private",
-    demo: "#",
-    gradient: "from-green-600 via-teal-600 to-cyan-600",
-  },
-  {
-    title: "Auction Sales Application",
-    category: "Bidding Platform",
-    description:
-    "Real-time bidding platform allowing users to create, join, and manage auctions. Includes authentication and admin dashboard.",
-    image: "/images/ezgif-70c61aec5dfeac.gif",
-    tech: ["Laravel", "JavaScript", "Tailwind", "MySQL"],
-    metrics: { auctions: "100+", response: "Real-time", users: "multi-user support" },
-    github: "https://github.com/oussamabensaidi/bidding.git",
-    demo: "#",
-    gradient: "from-blue-600 via-purple-600 to-indigo-600",
-  },
-  {
-    title: "Trading Analysis Application",
-    category: "Finance Tools",
-    description:
-      "A productivity-focused finance app for tracking trading accuracy, managing budgets, and organizing daily tasks with time tracking.",
-    image: "/images/ezgif-2ec1e826f51365.gif",
-    tech: ["Laravel", "MySQL", "JavaScript", "Bootstrap"],
-    metrics: { analyses: "1K+", accuracy: "High", users: "Personal Use" },
-    github: "https://github.com/oussamabensaidi/trade-app.git",
-    demo: "#",
-    gradient: "from-purple-600 via-pink-600 to-red-600",
-  },
-];
-
+  const projects = [
+    {
+      title: "CRM Application",
+      category: "Business Management",
+      description:
+        "Laravel + React CRM with SOLID backend architecture, role-based access, Stripe payments, PDF invoicing, digital signing, and Gemini AI agents for briefings and task generation.",
+      image: "",
+      tech: ["Laravel", "React", "Stripe", "MySQL", "Gemini AI"],
+      metrics: { invoices: "Automated", agents: "2 AI agents", env: "cPanel deployed" },
+      github: "private",
+      demo: "#",
+      gradient: "from-indigo-600 to-blue-600",
+    },
+    {
+      title: "Shipment B2B App",
+      category: "Logistics Platform",
+      description:
+        "Multi-modal shipment management system with complex conditional forms built in React and Zustand, integrated with a Laravel backend.",
+      image: "",
+      tech: ["React", "Zustand", "Laravel", "REST API"],
+      metrics: { modes: "Multi-modal", clients: "Enterprise", forms: "Complex conditional" },
+      github: "private",
+      demo: "#",
+      gradient: "from-purple-600 to-indigo-600",
+    },
+   
+    {
+      title: "El Ghait Shop Application",
+      category: "Online Store",
+      description:
+        "Full-featured e-commerce app with admin and customer dashboards. Built to manage products, categories, and orders.",
+      image: "/images/elghait.gif",
+      tech: ["PHP", "Laravel", "Bootstrap", "MySQL"],
+      metrics: { products: "~100", commits: "~100 Git", reduction: "~40% less manual work" },
+      github: "private",
+      demo: "#",
+      gradient: "from-green-600 via-teal-600 to-cyan-600",
+    },
+    {
+      title: "Auction Sales Application",
+      category: "Bidding Platform",
+      description:
+        "Real-time bidding platform with Laravel Reverb for WebSocket support, Google reCAPTCHA, user authentication, and an admin dashboard.",
+      image: "/images/ezgif-70c61aec5dfeac.gif",
+      tech: ["Laravel", "React", "Laravel Reverb", "Tailwind", "MySQL", "reCAPTCHA"],
+      metrics: { auctions: "100+", realtime: "WebSockets", auth: "reCAPTCHA" },
+      github: "https://github.com/oussamabensaidi/bidding.git",
+      demo: "#",
+      gradient: "from-blue-600 via-purple-600 to-indigo-600",
+    },
+    {
+      title: "Trading Analysis Application",
+      category: "Finance Tools",
+      description:
+        "A productivity-focused finance app for tracking trading accuracy, managing budgets, and organizing daily tasks with time tracking.",
+      image: "/images/ezgif-2ec1e826f51365.gif",
+      tech: ["Laravel", "MySQL", "JavaScript", "Bootstrap"],
+      metrics: { analyses: "1K+", accuracy: "High", role: "Solo dev" },
+      github: "https://github.com/oussamabensaidi/trade-app.git",
+      demo: "#",
+      gradient: "from-purple-600 via-pink-600 to-red-600",
+    },
+  ]
 
   const navItems = [
     { name: "Home", key: "hero" },
@@ -291,15 +258,12 @@ const projects = [
               variant="outline"
               size="sm"
               className="border-purple-500/50 text-purple-300 hover:bg-purple-500/10 bg-transparent backdrop-blur-sm"
-                onClick={() => {
-    // Option 1: Direct download
-    const link = document.createElement('a');
-    link.href = 'OussamaBensaidiCv.pdf';
-    link.download = 'Oussama_Bensaidi_Resume.pdf';
-    link.click();
-    
-  }}
-
+              onClick={() => {
+                const link = document.createElement("a")
+                link.href = "OussamaBensaidiCv.pdf"
+                link.download = "Oussama_Bensaidi_Resume.pdf"
+                link.click()
+              }}
             >
               <Download className="w-4 h-4 mr-2" />
               Resume
@@ -321,20 +285,20 @@ const projects = [
               </div>
               <h1 className="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
                 <span className="bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">
-                  Full-Stack Developer 
+                  Full-Stack Developer
                 </span>
                 <span className="block bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
                   junior
                 </span>
               </h1>
               <p className="text-xl text-slate-300 mb-8 leading-relaxed">
-          I design and build scalable full-stack applications with Laravel, React, and MySQL.
+                I design and build scalable full-stack applications with Laravel, React, and MySQL.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Button
                   size="lg"
                   className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg shadow-purple-500/25 transform hover:scale-105 transition-all"
-                onClick={() => scrollToSection('projects')}
+                  onClick={() => scrollToSection("projects")}
                 >
                   View My Work
                   <ArrowRight className="w-4 h-4 ml-2" />
@@ -343,9 +307,13 @@ const projects = [
                   variant="outline"
                   size="lg"
                   className="border-slate-600 text-slate-300 hover:bg-slate-800/50 bg-transparent backdrop-blur-sm transform hover:scale-105 transition-all"
-  onClick={() => window.open("https://mail.google.com/mail/?view=cm&fs=1&to=bensaidioussama7@gmail.com", "_blank")}
-  
-                  >
+                  onClick={() =>
+                    window.open(
+                      "https://mail.google.com/mail/?view=cm&fs=1&to=bensaidioussama7@gmail.com",
+                      "_blank"
+                    )
+                  }
+                >
                   <Mail className="w-4 h-4 mr-2" />
                   Get In Touch
                 </Button>
@@ -357,14 +325,10 @@ const projects = [
               <div className="relative">
                 <div className="w-full h-96 bg-gradient-to-br from-purple-500/20 to-cyan-500/20 rounded-3xl overflow-hidden backdrop-blur-sm border border-slate-700/50">
                   <img
-                    // src="/placeholder.svg?height=400&width=400&text=Professional+Photo"
                     src="/images/moi.jpg"
                     alt="Oussama Bensaidi - fullstack"
                     className="w-full h-full object-cover"
                   />
-
-
-                  
                 </div>
                 <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/25">
                   <Code2 className="w-12 h-12 text-white" />
@@ -385,21 +349,15 @@ const projects = [
             <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
               About Me
             </h2>
-            {/* <p className="text-lg text-slate-300 max-w-3xl mx-auto">
-              I'm oussama a web developer passionate about building clean practical and user-focused applications.
-              I love turning ideas into real projects.
-              always aiming for smart efficint solutions rather than just <span className="flashydesign">flashy designs </span>  
-               beyond coding im driven by learning new stuff 
-            </p> */}
             <p className="text-lg text-slate-300 max-w-3xl mx-auto">
-            I’m Oussama, a junior full-stack web developer with hands-on experience in Laravel, React, and MySQL. 
-            I build clean, user-friendly applications and enjoy turning ideas into working projects.
-             Always eager to learn new tools and collaborate, I’m looking for opportunities to grow my skills and contribute to real-world teams.
+              I'm Oussama, a full-stack web developer with hands-on experience in Laravel, React, and MySQL.
+              I build clean, user-friendly applications and enjoy turning ideas into working products — including integrating AI agents and automation workflows.
+              Currently working at Lahza (Tangier) and always eager to learn new tools and collaborate on real-world challenges.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {skills.map((skill, index) => (
+            {skills.map((skill) => (
               <Card
                 key={skill.name}
                 className="bg-slate-800/50 backdrop-blur-sm border-slate-700/50 hover:border-purple-500/50 transition-all duration-300 hover:scale-105 transform group"
@@ -429,22 +387,21 @@ const projects = [
             ))}
           </div>
 
-         <div className="mt-16 grid md:grid-cols-4 gap-8 text-center">
-  {[
-    { value: "5+", label: "Projects Built", color: "from-purple-400 to-pink-400" },
-    { value: "2", label: "Internships Completed", color: "from-cyan-400 to-blue-400" },
-    { value: "1", label: "Freelance Project", color: "from-green-400 to-teal-400" },
-    { value: "6+ months", label: "Multiple internships and freelance projects", color: "from-yellow-400 to-orange-400" },
-  ].map((stat, index) => (
-    <div key={index} className="p-6 bg-slate-800/30 backdrop-blur-sm rounded-2xl border border-slate-700/50">
-      <div className={`text-3xl font-bold mb-2 bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}>
-        {stat.value}
-      </div>
-      <div className="text-slate-400">{stat.label}</div>
-    </div>
-  ))}
-</div>
-
+          <div className="mt-16 grid md:grid-cols-4 gap-8 text-center">
+            {[
+            { value: "15+", label: "Projects Built", color: "from-purple-400 to-pink-400" },
+              { value: "1", label: "Internships Completed", color: "from-cyan-400 to-blue-400" },
+              { value: "1", label: "Freelance Project", color: "from-green-400 to-teal-400" },
+              { value: "~1 yr", label: "Professional Experience", color: "from-yellow-400 to-orange-400" },
+            ].map((stat, index) => (
+              <div key={index} className="p-6 bg-slate-800/30 backdrop-blur-sm rounded-2xl border border-slate-700/50">
+                <div className={`text-3xl font-bold mb-2 bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}>
+                  {stat.value}
+                </div>
+                <div className="text-slate-400">{stat.label}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -455,7 +412,9 @@ const projects = [
             <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
               Professional Experience
             </h2>
-            <p className="text-lg text-slate-300">My experience developing web applications and collaborating with teams</p>
+            <p className="text-lg text-slate-300">
+              My experience developing web applications and collaborating with teams
+            </p>
           </div>
 
           <div className="space-y-8">
@@ -512,12 +471,12 @@ const projects = [
               Featured Projects
             </h2>
             <p className="text-lg text-slate-300">
-              Some of the systems I've built for real-world use and personal growth.        
+              Some of the systems I've built for real-world use and personal growth.
             </p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8">
-            {projects.map((project, index) => (
+            {projects.map((project) => (
               <Card
                 key={project.title}
                 className="bg-slate-800/50 backdrop-blur-sm border-slate-700/50 hover:border-purple-500/50 transition-all duration-300 hover:scale-105 transform group overflow-hidden"
@@ -562,30 +521,21 @@ const projects = [
                   </div>
 
                   <div className="flex gap-3 pt-2">
-                  {project.github && project.github !== "private" ? (
-  <Button
-    variant="outline"
-    size="sm"
-    className="border-slate-600 text-slate-300 hover:bg-slate-700/50 bg-transparent backdrop-blur-sm"
-    onClick={() => window.open(project.github, "_blank")}
-  >
-    <Github className="w-4 h-4 mr-2" />
-    Code
-  </Button>
-) : (
-  <div className="text-sm text-slate-400 italic py-2 px-3 border border-slate-700/50 rounded backdrop-blur-sm bg-slate-700/20">
-    Private Repository
-  </div>
-)}
-
-                    {/* <Button
-                      variant="outline"
-                      size="sm"
-                      className="border-slate-600 text-slate-300 hover:bg-slate-700/50 bg-transparent backdrop-blur-sm"
+                    {project.github && project.github !== "private" ? (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="border-slate-600 text-slate-300 hover:bg-slate-700/50 bg-transparent backdrop-blur-sm"
+                        onClick={() => window.open(project.github, "_blank")}
                       >
-                      <ExternalLink className="w-4 h-4 mr-2" path="google.com" />
-                      Demo
-                    </Button> */}
+                        <Github className="w-4 h-4 mr-2" />
+                        Code
+                      </Button>
+                    ) : (
+                      <div className="text-sm text-slate-400 italic py-2 px-3 border border-slate-700/50 rounded backdrop-blur-sm bg-slate-700/20">
+                        Private Repository
+                      </div>
+                    )}
                   </div>
                 </CardContent>
               </Card>
@@ -607,125 +557,79 @@ const projects = [
             </p>
           </div>
 
-        <div className="grid md:grid-cols-1 gap-12 max-w-2xl mx-auto">
-  <div className="space-y-8 text-center">
+          <div className="grid md:grid-cols-1 gap-12 max-w-2xl mx-auto">
+            <div className="space-y-8 text-center">
               <div>
                 <h3 className="text-xl font-semibold text-white mb-6">Get In Touch</h3>
                 <div className="space-y-4">
-  {[
-    { 
-      icon: Mail, 
-      text: "bensaidioussama7@gmail.com",
-      isClickable: true,
-      href: "https://mail.google.com/mail/?view=cm&fs=1&to=bensaidioussama7@gmail.com"
-    },
-    { 
-      icon: Phone, 
-      text: "212 6 30 86 94 02",
-    },
-    { 
-      icon: MapPin, 
-      text: "Morocco Rabat-Salé-Kénitra" 
-    },
-    { 
-      icon: Globe, 
-      text: "https://bensaidioussama-portfolio.vercel.app/" 
-    },
-  ].map((item, index) => (
-    <div
-      key={index}
-      className={`flex items-center gap-3 p-3 bg-slate-800/30 backdrop-blur-sm rounded-lg border border-slate-700/50 ${
-        item.isClickable ? 'hover:bg-slate-700/40 cursor-pointer transition-colors duration-200' : ''
-      }`}
-    >
-      {item.isClickable ? (
-        <a
-          href={item.href}
-          className="flex items-center gap-3 w-full"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <item.icon className="w-5 h-5 text-purple-400" />
-          <span className="text-slate-300">{item.text}</span>
-        </a>
-      ) : (
-        <>
-          <item.icon className="w-5 h-5 text-purple-400" />
-          <span className="text-slate-300">{item.text}</span>
-        </>
-      )}
-    </div>
-  ))}
-</div>
+                  {[
+                    {
+                      icon: Mail,
+                      text: "bensaidioussama7@gmail.com",
+                      isClickable: true,
+                      href: "https://mail.google.com/mail/?view=cm&fs=1&to=bensaidioussama7@gmail.com",
+                    },
+                    {
+                      icon: Phone,
+                      text: "+212 6 30 86 94 02",
+                    },
+                    {
+                      icon: MapPin,
+                      text: "Morocco, Tangier",
+                    },
+                    {
+                      icon: Globe,
+                      text: "https://bensaidioussama-portfolio.vercel.app/",
+                    },
+                  ].map((item, index) => (
+                    <div
+                      key={index}
+                      className={`flex items-center gap-3 p-3 bg-slate-800/30 backdrop-blur-sm rounded-lg border border-slate-700/50 ${
+                        item.isClickable ? "hover:bg-slate-700/40 cursor-pointer transition-colors duration-200" : ""
+                      }`}
+                    >
+                      {item.isClickable ? (
+                        <a
+                          href={item.href}
+                          className="flex items-center gap-3 w-full"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <item.icon className="w-5 h-5 text-purple-400" />
+                          <span className="text-slate-300">{item.text}</span>
+                        </a>
+                      ) : (
+                        <>
+                          <item.icon className="w-5 h-5 text-purple-400" />
+                          <span className="text-slate-300">{item.text}</span>
+                        </>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
 
-          <div className="flex gap-4 justify-center">
-  <Button
-    variant="outline"
-    size="sm"
-    className="border-slate-600 text-slate-300 hover:bg-slate-700/50 bg-transparent backdrop-blur-sm"
-    onClick={() => window.open('https://github.com/oussamabensaidi', '_blank')}
-  >
-    <Github className="w-4 h-4 mr-2" />
-    GitHub
-  </Button>
-  <Button
-    variant="outline"
-    size="sm"
-    className="border-slate-600 text-slate-300 hover:bg-slate-700/50 bg-transparent backdrop-blur-sm"
-    onClick={() => window.open('https://www.linkedin.com/in/bensaidi-oussama ', '_blank')}
-  >
-    <Linkedin className="w-4 h-4 mr-2" />
-    LinkedIn
-  </Button>
-</div>
-</div>
-
-
-            {/* <Card className="bg-slate-800/50 backdrop-blur-sm border-slate-700/50">
-              <CardHeader>
-                <CardTitle className="text-lg text-white">Send a Message</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-slate-300 mb-2">First Name</label>
-                    <input
-                      type="text"
-                      className="w-full px-3 py-2 bg-slate-700/50 border border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-white placeholder-slate-400 backdrop-blur-sm"
-                      placeholder="John"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-slate-300 mb-2">Last Name</label>
-                    <input
-                      type="text"
-                      className="w-full px-3 py-2 bg-slate-700/50 border border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-white placeholder-slate-400 backdrop-blur-sm"
-                      placeholder="Doe"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-2">Email</label>
-                  <input
-                    type="email"
-                    className="w-full px-3 py-2 bg-slate-700/50 border border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-white placeholder-slate-400 backdrop-blur-sm"
-                    placeholder="john@example.com"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-2">Message</label>
-                  <textarea
-                    rows={4}
-                    className="w-full px-3 py-2 bg-slate-700/50 border border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-white placeholder-slate-400 backdrop-blur-sm"
-                    placeholder="Tell me about your project..."
-                  ></textarea>
-                </div>
-                <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg shadow-purple-500/25">
-                  Send Message
+              <div className="flex gap-4 justify-center">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="border-slate-600 text-slate-300 hover:bg-slate-700/50 bg-transparent backdrop-blur-sm"
+                  onClick={() => window.open("https://github.com/oussamabensaidi", "_blank")}
+                >
+                  <Github className="w-4 h-4 mr-2" />
+                  GitHub
                 </Button>
-              </CardContent>
-            </Card> */}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="border-slate-600 text-slate-300 hover:bg-slate-700/50 bg-transparent backdrop-blur-sm"
+                  onClick={() => window.open("https://www.linkedin.com/in/bensaidi-oussama", "_blank")}
+                >
+                  <Linkedin className="w-4 h-4 mr-2" />
+                  LinkedIn
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
