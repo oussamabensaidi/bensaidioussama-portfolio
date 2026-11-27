@@ -367,8 +367,8 @@ export default function Pipeline() {
       </div>
       <figcaption className="pipeline-caption">
         <span>
-          Fig. 1: Document pipeline. Every inbound email attachment is read, classified, matched to a client and checked
-          in the CRM before routing. Anything it can&apos;t resolve goes to a person.
+          Fig. 1: Document pipeline. Each emailed document is read (handwriting included), classified, matched to a
+          client, checked against their insurance file in the CRM, and routed to the right client and branch. Anything it can&apos;t resolve goes to a person.
         </span>
         {canAnimate && (
           <button type="button" className="pl-toggle" onClick={() => setPaused((p) => !p)} aria-pressed={paused}>

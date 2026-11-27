@@ -1001,3 +1001,11 @@ img {
     stroke-dashoffset: 1;
   }
 }
+
+.job-stack {
+  margin-top: 12px;
+}
+.job-bullets,
+.sheet-points {
+  list-style: square;
+}

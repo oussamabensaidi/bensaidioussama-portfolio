@@ -170,6 +170,13 @@ export default function Page() {
                       <li key={b}>{b}</li>
                     ))}
                   </ul>
+                  {j.stack && (
+                    <ul className="chips job-stack" aria-label="Stack">
+                      {j.stack.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </li>
             ))}

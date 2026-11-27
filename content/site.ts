@@ -15,7 +15,7 @@ export const person = {
   cv: "/OussamaBensaidiCv.pdf",
   github: "https://github.com/oussamabensaidi",
   linkedin: "https://www.linkedin.com/in/bensaidi-oussama",
-  location: "Morocco",
+  location: "Rabat, Morocco",
   languages: "Arabic (native) · English (B2) · French (B1) · German (B1)",
   currently: "AI Agentic Developer at VMG Conseil",
 }
@@ -25,14 +25,14 @@ export const pipelineStages = [
   { id: "ocr", label: "OCR", sub: "extract text" },
   { id: "classify", label: "Classify", sub: "doc type" },
   { id: "identify", label: "Identify", sub: "which client" },
-  { id: "verify", label: "Verify", sub: "match in CRM" },
-  { id: "route", label: "Route", sub: "to the right team" },
+  { id: "verify", label: "Verify", sub: "insurance file" },
+  { id: "route", label: "Route", sub: "client & branch" },
 ] as const
 
 export const impact = [
-  { before: "10 min", after: "17 s", label: "per incoming document", note: "~35× faster" },
+  { before: "10 min", after: "17 s", label: "per auto-resolved document", note: "~35× faster" },
   { before: "2 h", after: "1 min", label: "per pull-request review", note: "120× faster" },
-  { before: "", after: "7 + 4", label: "AI agents + internal apps shipped", note: "in production" },
+  { before: "", after: "7 + 4", label: "agents + web apps shipped", note: "in production" },
 ]
 
 export type Project = {
@@ -50,28 +50,31 @@ export const projects: Project[] = [
   {
     id: "pipeline",
     title: "Document pipeline",
-    kind: "AI automation · VMG Conseil",
+    kind: "VMG Conseil · end to end",
     summary:
-      "Inbound documents arrive by email and are read, classified, matched to the right client and verified against the CRM before being routed, with no one touching them.",
+      "An email-triggered pipeline that reads each incoming document, works out which client and branch it belongs to, checks the client's insurance file and routes it. The cases it can't resolve go to people, not guesses.",
     points: [
-      "OCR → classification → client identification → CRM verification → routing",
-      "Anything the pipeline can't resolve with confidence goes to a human-review lane instead of guessing",
+      "OCR with handwriting detection, then document classification",
+      "Client identification engine that matches sender, subject, body and extracted content against the legacy CRM",
+      "The CRM had no usable API, so I built a simulator of its behaviour, specified the APIs I needed and integrated them once delivered",
+      "Human-in-the-loop web app where operators review what the AI extracted and make the final call",
     ],
-    stack: ["PHP", "LLM agents", "OCR", "CRM API"], // DRAFT: confirm exact stack
-    result: "10 min → 17 s per document",
+    stack: ["Symfony", "PostgreSQL", "React", "LangGraph", "n8n"], // confirm per-project split
+    result: "~10 min → ~17 s per document",
   },
   {
     id: "pr-review",
     title: "Automated PR review",
-    kind: "Developer tooling · VMG Conseil",
+    kind: "VMG Conseil · developer tooling",
     summary:
-      "An agent that reviews pull requests against the team's conventions and flags real issues, so human reviewers start from a short list instead of a blank diff.",
+      "A review system plugged into the organisation's GitHub. It reviews only the changed code and checks how the change actually behaves.",
     points: [
-      "Runs on every pull request and comments inline",
-      "Reviewers keep the final say. The agent does the first pass.",
+      "Scans every PR for leaked secrets",
+      "Runs the old and new versions in Docker sandboxes and compares screenshots",
+      "React dashboard logging every review, with email alerts when a PR is blocked",
     ],
-    stack: ["LLM agents", "Git", "CI"], // DRAFT: confirm exact stack
-    result: "2 h → 1 min per review",
+    stack: ["GitHub webhooks", "Docker", "React", "LangGraph"], // confirm per-project split
+    result: "~2 h → ~1 min per PR",
   },
   {
     id: "nord-trajet",
@@ -101,21 +104,29 @@ export type Job = {
   period: string
   place?: string
   bullets: string[]
+  stack?: string[]
   draft?: boolean
 }
 
 export const experience: Job[] = [
   {
+    // Title must match the attestation de travail. The bullets carry the full-stack story.
     role: "AI Agentic Developer",
     company: "VMG Conseil",
     period: "Apr 2026 – present",
-    // DRAFT: the brief said "[paste the bullets]". These restate only the facts given in the brief.
+    place: "Rabat",
     bullets: [
-      "Designed and built a document pipeline (email → OCR → classification → client identification → CRM verification → routing), cutting handling time from 10 min to 17 s per document",
-      "Built an automated pull-request review agent that brought first-pass review from about 2 h to 1 min",
-      "Shipped 7 AI agents and 4 internal applications used by the team",
+      "Built an email-triggered document pipeline end to end. It runs OCR, detects handwriting, classifies each document, checks the client's insurance file and routes it to the right client and branch. Processing went from ~10 min to ~17 s per document for auto-resolved cases.",
+      "Designed a client identification engine that checks the sender, subject, email body and extracted document content against records in the legacy CRM.",
+      "Integrated with the legacy CRM, which had no usable API. I built a simulator to map how it behaves, specified the APIs I needed, and connected to them once its developer delivered them.",
+      "Built a human-in-the-loop web app for documents the pipeline can't resolve. Operators see what the AI extracted and make the final call.",
+      "Built an automated pull-request review system for the organisation's GitHub. Review time went from ~2 h to ~1 min per PR. It reads only the changed code, scans for leaked secrets, runs the old and new versions in Docker sandboxes and compares screenshots.",
+      "Built a React dashboard that logs every PR review and sends email alerts for blocked PRs.",
+      "Shipped 7 agents and 4 web apps, including monitoring agents that check business rules and trigger alerts or scheduled actions.",
+      "Integrated my agents into the company's central multi-agent platform and reworked parts of its UI.",
+      "Advised the infrastructure team on choosing and testing models.",
     ],
-    draft: true,
+    stack: ["Symfony", "PostgreSQL", "React", "Docker", "LangGraph", "n8n", "GitHub webhooks"],
   },
   {
     role: "Full-Stack Developer",
@@ -146,10 +157,10 @@ export const experience: Job[] = [
 ]
 
 export const stack = [
-  { group: "Backend", items: ["PHP", "Laravel", "Symfony", "REST APIs", "MySQL"] },
+  { group: "Backend", items: ["PHP", "Symfony", "Laravel", "REST APIs", "PostgreSQL", "MySQL"] },
   { group: "Frontend", items: ["React", "TypeScript", "JavaScript", "Tailwind CSS"] },
-  { group: "AI & automation", items: ["LLM agents", "OCR pipelines", "Gemini", "n8n"] },
-  { group: "Tooling", items: ["Git", "Docker", "Postman", "CI"] },
+  { group: "AI & automation", items: ["LangGraph", "Multi-agent systems", "OCR pipelines", "n8n", "Gemini"] },
+  { group: "Infra & tooling", items: ["Docker", "GitHub webhooks", "Git", "Postman"] },
 ]
 
 // DRAFT: written in your voice from the brief. Rewrite freely; keep it to one short paragraph.
