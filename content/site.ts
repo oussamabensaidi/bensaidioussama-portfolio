@@ -12,7 +12,12 @@ export const person = {
   pitch:
     "I turn slow, manual business processes into reliable software, and leave people only the cases that need their judgement.",
   email: "bensaidioussama7@gmail.com",
-  cv: "/OussamaBensaidiCv.pdf",
+  cv: "/cv/Oussama_Bensaidi_CV_EN.pdf",
+  cvs: [
+    { lang: "EN", label: "English", href: "/cv/Oussama_Bensaidi_CV_EN.pdf" },
+    { lang: "FR", label: "Français", href: "/cv/Oussama_Bensaidi_CV_FR.pdf" },
+    { lang: "DE", label: "Deutsch", href: "/cv/Oussama_Bensaidi_CV_DE.pdf" },
+  ],
   github: "https://github.com/oussamabensaidi",
   linkedin: "https://www.linkedin.com/in/bensaidi-oussama",
   location: "Rabat, Morocco",
@@ -54,14 +59,15 @@ export const projects: Project[] = [
     title: "Nord Trajet",
     kind: "Transport & delivery platform",
     summary:
-      "Website and customer platform for a Tangier-based transport company delivering across Morocco: pricing, booking, tracking and a client area in one place.",
+      "The delivery-management platform of a Tangier transport company shipping across Morocco: public website, client area, back-office and a mobile app for drivers.",
     points: [
-      "Instant price calculator across 5 shipping modes (simple, express, charter, urgent, freight)",
-      "4-step parcel booking with no account required (sender, recipient, parcel, payment)",
-      "Parcel tracking, client area, recruitment page, multilingual UI",
+      "Guest booking in 4 steps; on submit it issues a tracking code, a barcode label and 3 PDF documents",
+      "Public tracking across 12 parcel statuses, plus an instant price calculator for 5 shipping modes",
+      "Back-office with 7 roles, tiered route pricing and cash-on-delivery with configurable commission splits",
+      "Mobile operations app where pickup and delivery staff scan barcodes with the phone camera",
     ],
-    stack: [], // TODO: add the stack you used
-    url: "", // TODO: paste the live URL, e.g. "https://…"
+    stack: ["React", "TypeScript", "Vite", "Zustand", "TanStack Query", "Laravel 12", "PostgreSQL"],
+    url: "https://nord-trajet.com/",
     images: [
       { src: "/images/work/nordtrajet-home.webp", alt: "Nord Trajet home page: hero with a delivery van in front of the Tangier warehouse", caption: "Home" },
       { src: "/images/work/nordtrajet-pricing.webp", alt: "Nord Trajet price calculator with five shipping modes", caption: "Price calculator" },
@@ -94,12 +100,11 @@ export const projects: Project[] = [
   {
     id: "configurator",
     title: "Window configurator",
-    kind: "Product configurator",
-    // DRAFT: no details were provided yet.
-    summary: "[One line: what the configurator lets a customer do.]",
-    points: ["[How pricing / validation rules are handled]"],
-    stack: [],
-    draft: true,
+    kind: "Lahza · product configurator",
+    summary:
+      "Customers design their own windows (how many, which frame, every option) and the price updates live with each choice.",
+    points: ["Every option carries its own pricing rule, so the total recalculates instantly as the customer builds"],
+    stack: ["Next.js", "React"],
   },
 ]
 
@@ -202,6 +207,10 @@ export const experience: Job[] = [
         ],
       },
       {
+        title: "Window configurator",
+        items: ["Next.js product configurator: customers choose the number of windows, frames and options, with the price updating live on every choice"],
+      },
+      {
         title: "Freight forwarding",
         items: ["Complex conditional shipment forms in React and Zustand, mapped cleanly onto the Laravel APIs"],
       },
@@ -214,7 +223,7 @@ export const experience: Job[] = [
       "Multi-modal shipment forms where each answer changes the next questions, and every field still had to map exactly onto the backend's data model.",
     loot: ["A CRM in production", "2 AI agents in daily use", "A junior developer up to speed"],
     lesson: "Clean boundaries between front and back pay off the first time requirements change.", // DRAFT
-    stack: ["Laravel", "React", "Zustand", "MySQL", "Stripe", "Gemini"],
+    stack: ["Laravel", "React", "Next.js", "Zustand", "MySQL", "Stripe", "Gemini"],
   },
   {
     id: "freelance",

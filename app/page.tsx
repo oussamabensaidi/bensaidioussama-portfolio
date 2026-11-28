@@ -30,7 +30,7 @@ export default function Page() {
             <a href="#experience">Experience</a>
             <a href="#contact">Contact</a>
           </nav>
-          <a className="btn btn-small" href={person.cv} download="Oussama_Bensaidi_CV.pdf">
+          <a className="btn btn-small" href={person.cv} download="Oussama_Bensaidi_CV_EN.pdf">
             CV <span aria-hidden="true">↓</span>
           </a>
         </div>
@@ -64,10 +64,23 @@ export default function Page() {
                 <a className="btn" href={`mailto:${person.email}`}>
                   {person.email}
                 </a>
-                <a className="btn btn-ghost" href={person.cv} download="Oussama_Bensaidi_CV.pdf">
+                <a className="btn btn-ghost" href={person.cv} download="Oussama_Bensaidi_CV_EN.pdf">
                   Download CV (PDF)
                 </a>
               </div>
+              <p className="cv-langs">
+                Also in{" "}
+                {person.cvs
+                  .filter((c) => c.lang !== "EN")
+                  .map((c, i) => (
+                    <span key={c.lang}>
+                      {i > 0 && " · "}
+                      <a href={c.href} download={`Oussama_Bensaidi_CV_${c.lang}.pdf`} hrefLang={c.lang.toLowerCase()} lang={c.lang.toLowerCase()}>
+                        {c.label}
+                      </a>
+                    </span>
+                  ))}
+              </p>
             </div>
 
             <div className="hero-aside" aria-hidden="true">
@@ -238,9 +251,11 @@ export default function Page() {
             <a className="btn btn-ghost" href={person.github} rel="noopener noreferrer" target="_blank">
               GitHub
             </a>
-            <a className="btn btn-ghost" href={person.cv} download="Oussama_Bensaidi_CV.pdf">
-              CV (PDF)
-            </a>
+            {person.cvs.map((c) => (
+              <a key={c.lang} className="btn btn-ghost" href={c.href} download={`Oussama_Bensaidi_CV_${c.lang}.pdf`} hrefLang={c.lang.toLowerCase()}>
+                CV {c.lang}
+              </a>
+            ))}
           </div>
           <dl className="contact-meta">
             <div>
