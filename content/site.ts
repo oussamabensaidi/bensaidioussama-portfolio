@@ -43,21 +43,40 @@ export type Project = {
   points: string[]
   stack: string[]
   result?: string
+  url?: string
+  images?: { src: string; alt: string; caption: string }[]
   draft?: boolean
 }
 
 export const projects: Project[] = [
   {
+    id: "nord-trajet",
+    title: "Nord Trajet",
+    kind: "Transport & delivery platform",
+    summary:
+      "Website and customer platform for a Tangier-based transport company delivering across Morocco: pricing, booking, tracking and a client area in one place.",
+    points: [
+      "Instant price calculator across 5 shipping modes (simple, express, charter, urgent, freight)",
+      "4-step parcel booking with no account required (sender, recipient, parcel, payment)",
+      "Parcel tracking, client area, recruitment page, multilingual UI",
+    ],
+    stack: [], // TODO: add the stack you used
+    url: "", // TODO: paste the live URL, e.g. "https://…"
+    images: [
+      { src: "/images/work/nordtrajet-home.webp", alt: "Nord Trajet home page: hero with a delivery van in front of the Tangier warehouse", caption: "Home" },
+      { src: "/images/work/nordtrajet-pricing.webp", alt: "Nord Trajet price calculator with five shipping modes", caption: "Price calculator" },
+      { src: "/images/work/nordtrajet-booking.webp", alt: "Nord Trajet four-step parcel booking form, sender step", caption: "4-step booking" },
+    ],
+  },
+  {
     id: "pipeline",
     title: "Document pipeline",
-    kind: "VMG Conseil · end to end",
+    kind: "VMG Conseil · AI automation",
     summary:
-      "An email-triggered pipeline that reads each incoming document, works out which client and branch it belongs to, checks the client's insurance file and routes it. The cases it can't resolve go to people, not guesses.",
+      "Emailed documents are read, classified, matched to the right client and checked in a legacy CRM, with no one touching them. People only see what the pipeline can't resolve.",
     points: [
-      "OCR with handwriting detection, then document classification",
-      "Client identification engine that matches sender, subject, body and extracted content against the legacy CRM",
-      "The CRM had no usable API, so I built a simulator of its behaviour, specified the APIs I needed and integrated them once delivered",
-      "Human-in-the-loop web app where operators review what the AI extracted and make the final call",
+      "Client identification across sender, subject, body and document content",
+      "Human-in-the-loop app for the hard cases",
     ],
     stack: ["Symfony", "PostgreSQL", "React", "LangGraph", "n8n"], // confirm per-project split
     result: "~10 min → ~17 s per document",
@@ -65,94 +84,204 @@ export const projects: Project[] = [
   {
     id: "pr-review",
     title: "Automated PR review",
-    kind: "VMG Conseil · developer tooling",
+    kind: "VMG Conseil · dev tooling",
     summary:
-      "A review system plugged into the organisation's GitHub. It reviews only the changed code and checks how the change actually behaves.",
-    points: [
-      "Scans every PR for leaked secrets",
-      "Runs the old and new versions in Docker sandboxes and compares screenshots",
-      "React dashboard logging every review, with email alerts when a PR is blocked",
-    ],
+      "Reviews every pull request in the organisation's GitHub: only the changed code, secret scanning, and old-vs-new runs in Docker sandboxes with screenshot diffs.",
+    points: ["React dashboard logging every review, with email alerts on blocked PRs"],
     stack: ["GitHub webhooks", "Docker", "React", "LangGraph"], // confirm per-project split
     result: "~2 h → ~1 min per PR",
-  },
-  {
-    id: "nord-trajet",
-    title: "Nord Trajet",
-    kind: "Web application",
-    // DRAFT: no details were provided in the brief. Replace with one line on what it does and for whom.
-    summary: "[One line: what Nord Trajet does and who uses it.]",
-    points: ["[Hardest technical problem you solved]", "[Measurable result, if any]"],
-    stack: ["[stack]"],
-    draft: true,
   },
   {
     id: "configurator",
     title: "Window configurator",
     kind: "Product configurator",
-    // DRAFT: no details were provided in the brief.
+    // DRAFT: no details were provided yet.
     summary: "[One line: what the configurator lets a customer do.]",
-    points: ["[How pricing / validation rules are handled]", "[Measurable result, if any]"],
-    stack: ["[stack]"],
+    points: ["[How pricing / validation rules are handled]"],
+    stack: [],
     draft: true,
   },
 ]
 
+/**
+ * Experience is shown as "levels": a short, punchy card on the page and a
+ * full "quest log" in a modal when opened. Card fields are deliberately brief.
+ */
 export type Job = {
+  id: string
+  level: number
   role: string
   company: string
   period: string
   place?: string
-  bullets: string[]
-  stack?: string[]
-  draft?: boolean
+  current?: boolean
+  /** one-line hook on the card */
+  hook: string
+  /** 2-3 short stats on the card */
+  stats: string[]
+  /** modal: context in 1-2 sentences */
+  setup: string
+  /** modal: grouped work */
+  built: { title: string; items: string[] }[]
+  /** modal: hardest problem */
+  bossFight?: string
+  /** modal: results */
+  loot: string[]
+  /** modal: one-line takeaway. DRAFT lines are marked; rewrite in your words */
+  lesson?: string
+  stack: string[]
 }
 
 export const experience: Job[] = [
   {
-    // Title must match the attestation de travail. The bullets carry the full-stack story.
+    id: "vmg",
+    level: 5,
     role: "AI Agentic Developer",
     company: "VMG Conseil",
     period: "Apr 2026 – present",
     place: "Rabat",
-    bullets: [
-      "Built an email-triggered document pipeline end to end. It runs OCR, detects handwriting, classifies each document, checks the client's insurance file and routes it to the right client and branch. Processing went from ~10 min to ~17 s per document for auto-resolved cases.",
-      "Designed a client identification engine that checks the sender, subject, email body and extracted document content against records in the legacy CRM.",
-      "Integrated with the legacy CRM, which had no usable API. I built a simulator to map how it behaves, specified the APIs I needed, and connected to them once its developer delivered them.",
-      "Built a human-in-the-loop web app for documents the pipeline can't resolve. Operators see what the AI extracted and make the final call.",
-      "Built an automated pull-request review system for the organisation's GitHub. Review time went from ~2 h to ~1 min per PR. It reads only the changed code, scans for leaked secrets, runs the old and new versions in Docker sandboxes and compares screenshots.",
-      "Built a React dashboard that logs every PR review and sends email alerts for blocked PRs.",
-      "Shipped 7 agents and 4 web apps, including monitoring agents that check business rules and trigger alerts or scheduled actions.",
-      "Integrated my agents into the company's central multi-agent platform and reworked parts of its UI.",
-      "Advised the infrastructure team on choosing and testing models.",
+    current: true,
+    hook: "Got AI agents working with a legacy CRM that had no usable API.",
+    stats: ["7 agents + 4 web apps", "10 min → 17 s / document", "2 h → 1 min / PR review"],
+    setup:
+      "Insurance documents arrived by email and were sorted by hand, one by one, against a legacy CRM. My job was to automate this end to end without losing the human judgement the edge cases need.",
+    built: [
+      {
+        title: "Document pipeline",
+        items: [
+          "Email-triggered pipeline: OCR, handwriting detection, classification, insurance-file check, routing to the right client and branch",
+          "Client identification engine matching sender, subject, email body and extracted content against CRM records",
+          "Human-in-the-loop web app where operators see what the AI extracted and make the final call",
+        ],
+      },
+      {
+        title: "Developer tooling",
+        items: [
+          "Automated PR review for the organisation's GitHub: reads only the changed code, scans for leaked secrets, runs old and new versions in Docker sandboxes and compares screenshots",
+          "React dashboard logging every review, with email alerts for blocked PRs",
+        ],
+      },
+      {
+        title: "Platform",
+        items: [
+          "Monitoring agents that check business rules and trigger alerts or scheduled actions",
+          "Integrated my agents into the company's central multi-agent platform and reworked parts of its UI",
+          "Advised the infrastructure team on choosing and testing models",
+        ],
+      },
     ],
+    bossFight:
+      "The legacy CRM had no usable API. I built a simulator to map how it behaves, specified the exact APIs I needed, and connected to them once its developer delivered them, so the pipeline never waited on the integration.",
+    loot: [
+      "~10 min → ~17 s per auto-resolved document",
+      "~2 h → ~1 min per PR review",
+      "7 agents and 4 web apps shipped",
+    ],
+    lesson: "Automate the predictable majority, and send the rest to a person instead of guessing.", // DRAFT
     stack: ["Symfony", "PostgreSQL", "React", "Docker", "LangGraph", "n8n", "GitHub webhooks"],
   },
   {
+    id: "lahza",
+    level: 4,
     role: "Full-Stack Developer",
     company: "Lahza (marketing agency)",
     period: "Oct 2025 – Mar 2026", // DRAFT: confirm end date
     place: "Tangier",
-    bullets: [
-      "Lead developer on a Laravel + React CRM: SOLID backend, role-based access, payments, PDF invoicing, digital signing",
-      "Integrated Gemini-powered agents for daily briefings and context-aware task generation",
-      "Built the complex conditional forms of a freight-forwarding platform and mentored a junior intern",
+    hook: "Lead developer on a CRM, from the database to the production server.",
+    stats: ["Laravel + React", "2 Gemini agents", "1 intern mentored"],
+    setup:
+      "A marketing agency needed its own CRM and a freight-forwarding platform built, with client WordPress sites to keep running in parallel.",
+    built: [
+      {
+        title: "CRM",
+        items: [
+          "Laravel backend built on SOLID principles, React frontend with a proper component architecture",
+          "Role-based access, Stripe payments, PDF invoicing and digital signing",
+          "Two Gemini-powered agents: a daily briefing and a context-aware task generator",
+          "Deployed and configured the production server (cPanel)",
+        ],
+      },
+      {
+        title: "Freight forwarding",
+        items: ["Complex conditional shipment forms in React and Zustand, mapped cleanly onto the Laravel APIs"],
+      },
+      {
+        title: "Also",
+        items: ["Maintained WordPress/Elementor sites: responsive fixes and multilingual translations", "Onboarded and mentored a junior developer intern"],
+      },
     ],
+    bossFight:
+      "Multi-modal shipment forms where each answer changes the next questions, and every field still had to map exactly onto the backend's data model.",
+    loot: ["A CRM in production", "2 AI agents in daily use", "A junior developer up to speed"],
+    lesson: "Clean boundaries between front and back pay off the first time requirements change.", // DRAFT
+    stack: ["Laravel", "React", "Zustand", "MySQL", "Stripe", "Gemini"],
   },
   {
+    id: "freelance",
+    level: 3,
     role: "Freelance Full-Stack Developer",
     company: "E-commerce client",
     period: "May 2025 – Jul 2025",
-    bullets: [
-      "Laravel shop with admin and customer sides; admin CRUD cut manual catalogue work by ~40%",
+    hook: "Built a shop whose admin side runs itself.",
+    stats: ["~100 products", "−40% manual work", "~100 commits"],
+    setup: "A small retailer needed an online shop and a way to manage it without a developer on call.",
+    built: [
+      {
+        title: "Shop",
+        items: [
+          "Admin dashboard with CRUD for categories, products, orders and blog posts",
+          "Responsive customer storefront for browsing and buying",
+          "Worked with a teammate through a Git workflow over ~100 commits",
+        ],
+      },
     ],
+    loot: ["~40% less manual management time", "~100 products online"],
+    stack: ["Laravel", "PHP", "MySQL", "Bootstrap"],
   },
   {
+    id: "clickstream",
+    level: 2,
+    role: "Digital Marketing Developer",
+    company: "Click Stream ADS",
+    period: "Sep 2024 – Nov 2024",
+    place: "Oujda",
+    hook: "Made HTML emails render properly in every major client.",
+    stats: ["5 email clients", "+15% engagement", "500–1,000 recipients"],
+    setup: "Email campaigns were breaking across inboxes and landing poorly.",
+    built: [
+      {
+        title: "Email",
+        items: [
+          "Responsive HTML email templates, tested across 5 major email clients",
+          "Server configuration to improve deliverability for 500–1,000 recipients per campaign",
+        ],
+      },
+    ],
+    loot: ["~15% higher campaign engagement", "Consistent rendering across clients"],
+    stack: ["HTML", "CSS", "Email deliverability"],
+  },
+  {
+    id: "admvalue",
+    level: 1,
     role: "Web Developer Intern",
     company: "ADM Value",
     period: "Jan 2023 – Feb 2023",
     place: "Oujda",
-    bullets: ["Laravel/MySQL recruitment platform with role-based user and admin interfaces"],
+    hook: "My first full-stack app: a recruitment platform.",
+    stats: ["~100 candidates", "−30% hiring steps", "Role-based access"],
+    setup: "A recruitment team was managing candidates and CVs by hand.",
+    built: [
+      {
+        title: "Recruitment platform",
+        items: [
+          "Laravel + MySQL platform with search and filtering over candidate profiles",
+          "Separate user and admin interfaces with role-based access control",
+          "CV upload and storage handled in the database",
+        ],
+      },
+    ],
+    loot: ["~100 candidate profiles managed", "~30% fewer manual hiring steps"],
+    stack: ["Laravel", "MySQL", "JavaScript"],
   },
 ]
 

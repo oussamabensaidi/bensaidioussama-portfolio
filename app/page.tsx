@@ -1,5 +1,6 @@
 import Pipeline from "@/components/sketch/pipeline"
 import Konami, { KonamiHint } from "@/components/sketch/konami"
+import Experience from "@/components/sketch/experience"
 import { Arrow, Circle, Doodle, Note, Underline } from "@/components/sketch/marks"
 import { about, experience, impact, offHours, person, projects, stack } from "@/content/site"
 
@@ -120,31 +121,53 @@ export default function Page() {
         {/* ---------- Work ---------- */}
         <section className="wrap section" aria-labelledby="work">
           <SectionHead n="03" title="Selected work" id="work" />
-          <p className="section-lede">Client names are left out on purpose.</p>
+          <p className="section-lede">Some client names are left out on purpose.</p>
           <ol className="work">
             {projects.map((p, i) => (
-              <li key={p.id} className="sheet" data-reveal>
+              <li key={p.id} className={`sheet${p.images?.length ? " sheet-wide" : ""}`} data-reveal>
                 <article aria-labelledby={`p-${p.id}`}>
                   <div className="sheet-head">
                     <span>DWG {String(i + 1).padStart(2, "0")}</span>
                     <span>{p.kind}</span>
                   </div>
-                  <h3 id={`p-${p.id}`} className="sheet-title">
-                    {p.title}
-                  </h3>
-                  <p className="sheet-summary">{p.summary}</p>
-                  <ul className="sheet-points">
-                    {p.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                  <div className="sheet-foot">
-                    <ul className="chips" aria-label="Stack">
-                      {p.stack.map((s) => (
-                        <li key={s}>{s}</li>
+                  {p.images && p.images.length > 0 && (
+                    <figure className="sheet-shots">
+                      <img src={p.images[0].src} alt={p.images[0].alt} width={1200} height={750} loading="lazy" decoding="async" className="sheet-shot-main" />
+                      {p.images.length > 1 && (
+                        <div className="sheet-shot-row">
+                          {p.images.slice(1).map((im) => (
+                            <img key={im.src} src={im.src} alt={im.alt} width={1200} height={750} loading="lazy" decoding="async" />
+                          ))}
+                        </div>
+                      )}
+                      <figcaption className="sr-only">{p.images.map((im) => im.caption).join(", ")}</figcaption>
+                    </figure>
+                  )}
+                  <div className="sheet-text">
+                    <h3 id={`p-${p.id}`} className="sheet-title">
+                      {p.title}
+                    </h3>
+                    <p className="sheet-summary">{p.summary}</p>
+                    <ul className="sheet-points">
+                      {p.points.map((pt) => (
+                        <li key={pt}>{pt}</li>
                       ))}
                     </ul>
-                    {p.result && <Note className="sheet-result">{p.result}</Note>}
+                    <div className="sheet-foot">
+                      {p.stack.length > 0 && (
+                        <ul className="chips" aria-label="Stack">
+                          {p.stack.map((s) => (
+                            <li key={s}>{s}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {p.result && <Note className="sheet-result">{p.result}</Note>}
+                      {p.url && (
+                        <a className="sheet-link" href={p.url} target="_blank" rel="noopener noreferrer">
+                          Visit live site <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </article>
               </li>
@@ -155,32 +178,8 @@ export default function Page() {
         {/* ---------- Experience ---------- */}
         <section className="wrap section" aria-labelledby="experience">
           <SectionHead n="04" title="Experience" id="experience" />
-          <ol className="jobs">
-            {experience.map((j) => (
-              <li key={j.company + j.period} className="job" data-reveal>
-                <p className="job-period">{j.period}</p>
-                <div>
-                  <h3 className="job-role">
-                    {j.role}
-                    <span className="job-at"> · {j.company}</span>
-                  </h3>
-                  {j.place && <p className="job-place">{j.place}</p>}
-                  <ul className="job-bullets">
-                    {j.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                  {j.stack && (
-                    <ul className="chips job-stack" aria-label="Stack">
-                      {j.stack.map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
+          <p className="section-lede">Five levels so far. Open any of them for the full story.</p>
+          <Experience jobs={experience} />
         </section>
 
         {/* ---------- Stack ---------- */}
@@ -206,7 +205,7 @@ export default function Page() {
           <div className="about" data-reveal>
             <p className="about-text">{about}</p>
             <figure className="polaroid">
-              <img src="/images/portrait.webp" width={480} height={640} alt="Oussama Bensaidi by the sea" loading="lazy" decoding="async" />
+              <img src="/images/portrait.webp" width={560} height={700} alt="Oussama Bensaidi smiling on a balcony by the sea" loading="lazy" decoding="async" />
               <Note className="polaroid-note">that&apos;s me</Note>
             </figure>
           </div>
