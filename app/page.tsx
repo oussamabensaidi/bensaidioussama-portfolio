@@ -191,7 +191,7 @@ export default function Page() {
         {/* ---------- Experience ---------- */}
         <section className="wrap section" aria-labelledby="experience">
           <SectionHead n="04" title="Experience" id="experience" />
-          <p className="section-lede">Five levels so far. Open any of them for the full story.</p>
+          <p className="section-lede">Four levels so far. Open any of them for the full story.</p>
           <Experience jobs={experience} />
         </section>
 

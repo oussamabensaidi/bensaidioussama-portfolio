@@ -140,7 +140,7 @@ export type Job = {
 export const experience: Job[] = [
   {
     id: "vmg",
-    level: 5,
+    level: 4,
     role: "AI Agentic Developer",
     company: "VMG Conseil",
     period: "Apr 2026 – present",
@@ -187,10 +187,10 @@ export const experience: Job[] = [
   },
   {
     id: "lahza",
-    level: 4,
+    level: 3,
     role: "Full-Stack Developer",
     company: "Lahza (marketing agency)",
-    period: "Oct 2025 – Mar 2026", // DRAFT: confirm end date
+    period: "Oct 2025 – Mar 2026",
     place: "Tangier",
     hook: "Lead developer on a CRM, from the database to the production server.",
     stats: ["Laravel + React", "2 Gemini agents", "1 intern mentored"],
@@ -227,7 +227,7 @@ export const experience: Job[] = [
   },
   {
     id: "freelance",
-    level: 3,
+    level: 2,
     role: "Freelance Full-Stack Developer",
     company: "E-commerce client",
     period: "May 2025 – Jul 2025",
@@ -246,28 +246,6 @@ export const experience: Job[] = [
     ],
     loot: ["~40% less manual management time", "~100 products online"],
     stack: ["Laravel", "PHP", "MySQL", "Bootstrap"],
-  },
-  {
-    id: "clickstream",
-    level: 2,
-    role: "Digital Marketing Developer",
-    company: "Click Stream ADS",
-    period: "Sep 2024 – Nov 2024",
-    place: "Oujda",
-    hook: "Made HTML emails render properly in every major client.",
-    stats: ["5 email clients", "+15% engagement", "500–1,000 recipients"],
-    setup: "Email campaigns were breaking across inboxes and landing poorly.",
-    built: [
-      {
-        title: "Email",
-        items: [
-          "Responsive HTML email templates, tested across 5 major email clients",
-          "Server configuration to improve deliverability for 500–1,000 recipients per campaign",
-        ],
-      },
-    ],
-    loot: ["~15% higher campaign engagement", "Consistent rendering across clients"],
-    stack: ["HTML", "CSS", "Email deliverability"],
   },
   {
     id: "admvalue",
