@@ -33,12 +33,12 @@ const WIDE: Layout = {
   key: "wide",
   w: 1000,
   h: 330,
-  box: { w: 124, h: 62 },
+  box: { w: 138, h: 66 },
   stages: [0, 1, 2, 3, 4, 5].map((i) => ({ x: 84 + i * 166, y: 110 })),
   start: { x: -20, y: 110 },
   end: { x: 1020, y: 110 },
   review: { x: 832, y: 262 },
-  reviewBox: { w: 170, h: 58 },
+  reviewBox: { w: 190, h: 62 },
   dropPath: (s) => [s, { x: s.x, y: 262 }, { x: 832, y: 262 }],
 }
 
@@ -132,7 +132,8 @@ function Diagram({ L, running }: { L: Layout; running: boolean }) {
     }
     const svg = svgRef.current
     if (!svg) return
-    const mq = window.matchMedia(L.key === "wide" ? "(min-width: 700px)" : "(max-width: 699.98px)")
+    // which variant is visible is decided by a CSS container query on the frame
+    const shown = () => svg.getClientRects().length > 0
     let visible = true
     let raf = 0
     let last = 0
@@ -154,10 +155,11 @@ function Diagram({ L, running }: { L: Layout; running: boolean }) {
       if (!document.hidden) kick()
     }
     document.addEventListener("visibilitychange", onVis)
-    mq.addEventListener("change", kick)
+    const ro = new ResizeObserver(() => kick())
+    if (svg.parentElement) ro.observe(svg.parentElement)
 
     function kick() {
-      if (!raf && visible && !document.hidden && mq.matches) {
+      if (!raf && visible && !document.hidden && shown()) {
         last = 0
         raf = requestAnimationFrame(frame)
       }
@@ -165,7 +167,7 @@ function Diagram({ L, running }: { L: Layout; running: boolean }) {
 
     function frame(now: number) {
       raf = 0
-      if (!visible || document.hidden || !mq.matches) return
+      if (!visible || document.hidden || !shown()) return
       const dt = last ? Math.min((now - last) / 1000, 0.05) : 0
       last = now
       clock += dt
@@ -229,7 +231,7 @@ function Diagram({ L, running }: { L: Layout; running: boolean }) {
       cancelAnimationFrame(raf)
       io.disconnect()
       document.removeEventListener("visibilitychange", onVis)
-      mq.removeEventListener("change", kick)
+      ro.disconnect()
       stageRefs.current.forEach((g) => g?.classList.remove("is-active"))
       setAnimating(false)
     }
@@ -323,12 +325,12 @@ function Diagram({ L, running }: { L: Layout; running: boolean }) {
           <text className="pl-note" x="300" y="274">
             a person decides, not a guess
           </text>
-          <path className="pl-note-stroke" d="M520 258 C 560 262, 590 262, 640 262" />
-          <path className="pl-note-stroke" d="M628 252 L 642 262 L 628 271" />
+          <path className="pl-note-stroke ink" pathLength={1} d="M520 258 C 560 262, 590 262, 640 262" />
+          <path className="pl-note-stroke ink" pathLength={1} d="M628 252 L 642 262 L 628 271" />
           <text className="pl-note" x={L.stages[5].x - 40} y="40">
             ~17 s, end to end
           </text>
-          <path className="pl-note-stroke" d={`M${L.stages[5].x + 30} 48 C ${L.stages[5].x + 40} 58, ${L.stages[5].x + 34} 66, ${L.stages[5].x + 26} 72`} />
+          <path className="pl-note-stroke ink" pathLength={1} d={`M${L.stages[5].x + 30} 48 C ${L.stages[5].x + 40} 58, ${L.stages[5].x + 34} 66, ${L.stages[5].x + 26} 72`} />
         </g>
       ) : (
         <g className="pl-notes">
@@ -360,7 +362,7 @@ export default function Pipeline() {
   const running = canAnimate && !paused
 
   return (
-    <figure className="pipeline">
+    <figure className="pipeline" data-reveal>
       <div className="pipeline-frame">
         <Diagram L={WIDE} running={running} />
         <Diagram L={NARROW} running={running} />

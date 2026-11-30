@@ -5,6 +5,15 @@
  * and need your confirmation or rewriting before the site goes live.
  */
 
+/** The product shown in device frames at the top of the page. */
+export const showcase = {
+  project: "Nord Trajet",
+  href: "#p-nord-trajet",
+  url: "nord-trajet.com",
+  desktop: { src: "/images/work/nordtrajet-home.webp", alt: "Nord Trajet home page on desktop: hero with a delivery van in front of the Tangier warehouse", width: 1200, height: 750 },
+  mobile: { src: "/images/work/nordtrajet-mobile.webp", alt: "Nord Trajet home page on a phone, with quick tracking and key figures", width: 540, height: 1613 },
+}
+
 export const person = {
   name: "Oussama Bensaidi",
   title: "Full-Stack Developer",
@@ -49,7 +58,8 @@ export type Project = {
   stack: string[]
   result?: string
   url?: string
-  images?: { src: string; alt: string; caption: string }[]
+  /** screenshots shown in browser frames in the write-up */
+  images?: { src: string; alt: string; url: string; width: number; height: number }[]
   draft?: boolean
 }
 
@@ -69,9 +79,10 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "Vite", "Zustand", "TanStack Query", "Laravel 12", "PostgreSQL"],
     url: "https://nord-trajet.com/",
     images: [
-      { src: "/images/work/nordtrajet-home.webp", alt: "Nord Trajet home page: hero with a delivery van in front of the Tangier warehouse", caption: "Home" },
-      { src: "/images/work/nordtrajet-pricing.webp", alt: "Nord Trajet price calculator with five shipping modes", caption: "Price calculator" },
-      { src: "/images/work/nordtrajet-booking.webp", alt: "Nord Trajet four-step parcel booking form, sender step", caption: "4-step booking" },
+      { src: "/images/work/nordtrajet-pricing.webp", alt: "Nord Trajet price calculator with five shipping modes", url: "nord-trajet.com/tarifs", width: 1200, height: 750 },
+      { src: "/images/work/nordtrajet-booking.webp", alt: "Nord Trajet four-step parcel booking form, sender step", url: "nord-trajet.com/declaration", width: 1200, height: 750 },
+      // Admin dashboard screenshots: drop 1200px-wide WebP files in public/images/work/ and add them here, e.g.
+      // { src: "/images/work/nordtrajet-admin-shipments.webp", alt: "Nord Trajet back-office: shipments list", url: "nord-trajet.com/admin/shipments", width: 1200, height: 750 },
     ],
   },
   {
